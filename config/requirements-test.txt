@@ -1,0 +1,143 @@
+# 核心测试依赖包
+# 基础测试框架
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+pytest-asyncio>=0.21.0
+pytest-flask>=1.2.0
+
+# 测试增强功能
+pytest-xdist>=3.0.0          # 并行测试
+pytest-timeout>=2.1.0        # 测试超时
+pytest-rerunfailures>=11.0   # 失败重试
+pytest-html>=3.1.0           # HTML报告
+pytest-json-report>=1.5.0    # JSON报告
+
+# 测试数据和Mock
+factory-boy>=3.2.0           # 测试数据工厂
+faker>=18.0.0                # 假数据生成
+responses>=0.23.0            # HTTP请求Mock
+requests-mock>=1.10.0       # Requests Mock
+freezegun>=1.2.0             # 时间Mock
+
+# 数据库测试
+pytest-postgresql>=5.0.0     # PostgreSQL测试
+pytest-redis>=3.0.0          # Redis测试
+
+# 性能和负载测试
+locust>=2.14.0               # 负载测试
+memory-profiler>=0.60.0      # 内存分析
+psutil>=5.9.0                # 系统资源监控
+
+# 代码质量检查
+flake8>=6.0.0                # 代码风格检查
+black>=23.0.0                # 代码格式化
+isort>=5.12.0               # 导入排序
+mypy>=1.0.0                 # 类型检查
+bandit>=1.7.0               # 安全检查
+safety>=2.3.0               # 依赖安全检查
+
+# 测试报告和文档
+allure-pytest>=2.12.0       # Allure报告
+pytest-reportlog>=1.2.0     # 测试日志
+
+# 特殊测试类型
+pytest-bdd>=6.1.0            # 行为驱动开发
+pytest-spec>=3.2.0          # 规范风格输出
+pytest-cases>=3.6.0         # 参数化测试增强
+
+# 测试环境管理
+tox>=4.4.0                   # 多环境测试
+virtualenv>=20.21.0         # 虚拟环境
+
+# 持续集成支持
+coveralls>=3.3.0             # Coveralls集成
+codecov>=2.1.0              # Codecov集成
+
+# 调试和开发工具
+ipdb>=0.13.0                # 调试器
+pytest-pdb>=0.2.0           # PDB集成
+
+# 特定框架测试支持
+pytest-celery>=0.0.0        # Celery测试
+pytest-elasticsearch>=2.1.0  # Elasticsearch测试
+
+# 安全测试
+bandit[toml]>=1.7.0         # 安全扫描
+
+# 自定义断言
+assertpy>=1.1                # 流畅断言
+hamcrest>=2.0.0             # 匹配器断言
+
+# 测试数据管理
+testfixtures>=7.1.0         # 测试夹具
+pytest-datadir>=1.4.1      # 测试数据目录
+
+# 网络测试
+pytest-httpserver>=1.0.6    # HTTP服务器测试
+pytest-socket>=0.6.0        # 网络访问控制
+
+# 测试结果分析
+pytest-instafail>=0.4.2     # 即时失败显示
+pytest-tldr>=0.2.5          # 简洁输出
+
+# 测试配置管理
+pytest-env>=0.8.1           # 环境变量管理
+pytest-dotenv>=0.5.2        # .env文件支持
+
+# 测试工具集成
+rich>=13.3.0                # 富文本输出
+colorama>=0.4.6             # 彩色输出
+
+# 测试覆盖率增强
+coverage[toml]>=7.2.0       # 覆盖率工具
+
+# 测试性能基准
+pytest-benchmark>=4.0.0     # 基准测试
+
+# 测试网络模拟
+vcrpy>=4.2.1                # HTTP交互录制
+
+# 测试数据库迁移
+alembic>=1.10.0             # 数据库迁移
+flask-migrate>=4.0.0        # Flask数据库迁移
+
+# 测试配置验证
+pydantic>=1.10.0            # 数据验证
+marshmallow>=3.19.0         # 序列化验证
+
+# 测试异步支持
+aiohttp>=3.8.0              # 异步HTTP
+aioredis>=2.0.0             # 异步Redis
+
+# 测试容器化
+testcontainers>=3.7.0       # 容器测试
+docker>=6.0.0               # Docker支持
+
+# 测试数据生成
+hypothesis>=6.70.0          # 基于属性的测试
+
+# 测试Web界面
+selenium>=4.8.0             # Web自动化
+playwright>=1.32.0          # 现代Web测试
+
+# 测试数据科学
+pandas>=1.5.0               # 数据分析测试
+numpy>=1.24.0               # 数值计算测试
+scipy>=1.10.0               # 科学计算测试
+
+# 测试自然语言处理
+nltk>=3.8.0                 # 自然语言工具包
+
+# 测试缓存系统
+redis>=7.0.0                # Redis测试
+
+# 测试监控告警
+prometheus-client>=0.16.0   # Prometheus指标
+
+# 测试代码分析
+radon>=5.1.0                # 代码复杂度
+
+# 测试依赖分析
+pipdeptree>=2.7.0           # 依赖树分析
+pip-audit>=2.5.0            # 依赖安全审计

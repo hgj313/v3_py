@@ -1,0 +1,115 @@
+# Netlify配置文件 - Flask钢材采购优化系统
+
+[build]
+  # 构建配置
+  command = "pip install -r requirements.txt"
+  publish = "."
+  
+  # 环境变量
+  environment = { PYTHON_VERSION = "3.11" }
+
+[build.processing]
+  # 跳过处理
+  skip_processing = true
+
+# Python函数配置
+[functions]
+  # 函数目录
+  directory = "netlify/functions"
+  
+  # Python运行时
+  runtime = "python3.11"
+
+# 重定向规则 - Flask API
+[[redirects]]
+  # 健康检查
+  from = "/api/health"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 设计钢材API
+  from = "/api/v1/design-steels/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 模块钢材API
+  from = "/api/v1/module-steels/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 优化API
+  from = "/api/v1/optimization/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 验证API
+  from = "/api/v1/validation/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 导出API
+  from = "/api/v1/export/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 任务API
+  from = "/api/v1/tasks/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 通用API重定向
+  from = "/api/v1/*"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+[[redirects]]
+  # 根路径重定向到健康检查
+  from = "/"
+  to = "/.netlify/functions/flask-app"
+  status = 200
+
+# 头部配置
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    # API头部
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, PUT, DELETE, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization"
+    Cache-Control = "no-cache, no-store, must-revalidate"
+    Content-Type = "application/json"
+
+# 环境变量
+[context.production.environment]
+  FLASK_ENV = "production"
+  FLASK_DEBUG = "false"
+  DATABASE_URL = "postgresql://user:pass@host:port/dbname"
+  REDIS_URL = "redis://localhost:6379/0"
+  SECRET_KEY = "your-secret-key-here"
+  CELERY_BROKER_URL = "redis://localhost:6379/0"
+  CELERY_RESULT_BACKEND = "redis://localhost:6379/0"
+
+[context.deploy-preview.environment]
+  FLASK_ENV = "development"
+  FLASK_DEBUG = "true"
+  DATABASE_URL = "sqlite:///preview.db"
+  REDIS_URL = "redis://localhost:6379/1"
+  SECRET_KEY = "preview-secret-key"
+  CELERY_BROKER_URL = "redis://localhost:6379/1"
+  CELERY_RESULT_BACKEND = "redis://localhost:6379/1"
+
+[context.branch-deploy.environment]
+  FLASK_ENV = "development"
+  FLASK_DEBUG = "true"
+  DATABASE_URL = "sqlite:///dev.db"
+  REDIS_URL = "redis://localhost:6379/2"
+  SECRET_KEY = "dev-secret-key"
+  CELERY_BROKER_URL = "redis://localhost:6379/2"
+  CELERY_RESULT_BACKEND = "redis://localhost:6379/2"

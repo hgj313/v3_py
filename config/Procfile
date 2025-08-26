@@ -1,0 +1,14 @@
+# Procfile - 进程配置文件
+# 用于Heroku、Railway等平台部署
+
+# Web进程 - Flask应用
+web: gunicorn wsgi:application --bind 0.0.0.0:$PORT --workers 4 --timeout 120 --keep-alive 2 --max-requests 1000 --max-requests-jitter 100
+
+# Worker进程 - Celery任务队列
+worker: celery -A app.celery worker --loglevel=info --concurrency=2
+
+# Beat进程 - Celery定时任务
+beat: celery -A app.celery beat --loglevel=info
+
+# 监控进程 - Celery Flower（可选）
+flower: celery -A app.celery flower --port=5555

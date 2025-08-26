@@ -1,0 +1,181 @@
+# 扩展测试依赖包 - 可选安装
+# 安装命令: pip install -r requirements-test-extended.txt
+
+# 高级测试功能
+pytest-ordering>=0.6         # 测试顺序控制
+pytest-metadata>=2.0.0       # 测试元数据
+pytest-sugar>=0.9.6          # 测试输出美化
+pytest-clarity>=1.0.1        # 断言输出优化
+pytest-picked>=0.4.6         # 选择性测试
+pytest-testmon>=2.0.0        # 智能测试选择
+pytest-watch>=4.2.0          # 文件监控测试
+
+# 时间控制增强
+time-machine>=2.9.0         # 高级时间控制
+pytest-freezegun>=0.4.2     # 时间冻结
+
+# 数据库测试扩展
+pytest-mongodb>=2.4.0        # MongoDB测试
+pytest-mysql>=2.4.0          # MySQL测试
+pytest-sqlite>=1.0.0         # SQLite测试
+
+# 性能分析工具
+py-spy>=0.3.14               # Python性能分析
+pytest-profiling>=1.7.0     # 性能分析
+
+# 报告格式扩展
+pytest-json>=0.4.0          # JSON输出
+pytest-tap>=3.3              # TAP输出
+pytest-testrail>=2.9.0      # TestRail集成
+
+# 测试风格扩展
+pytest-describe>=2.1.0      # 描述风格测试
+pytest-lazy-fixture>=0.6.3  # 延迟夹具
+
+# 环境管理扩展
+nox>=2022.11.21             # 测试会话管理
+pipenv>=2023.3.20           # 依赖管理
+
+# CI/CD集成
+pytest-github-actions-annotate-failures>=0.1.8  # GitHub Actions集成
+
+# 调试工具扩展
+pudb>=2022.1.3              # 全屏调试器
+pytest-pudb>=0.7.0          # PUDB集成
+
+# 消息队列测试
+pytest-rabbitmq>=2.2.0      # RabbitMQ测试
+
+# 安全扫描扩展
+semgrep>=1.15.0             # 静态分析
+
+# 文档测试
+pytest-doctest>=0.0.1       # 文档测试
+
+# 兼容性测试
+pytest-compatibility>=1.0.0  # 兼容性测试
+
+# 测试数据文件
+pytest-datafiles>=3.0.0    # 测试数据文件
+
+# 并发测试
+pytest-parallel>=0.1.1      # 并发测试
+pytest-concurrent>=0.1.0    # 并发执行
+
+# 测试标记和分类
+pytest-markers>=1.0.0       # 标记管理
+pytest-tags>=0.1.0          # 标签系统
+
+# 表情符号输出
+pytest-emoji>=0.2.0         # 表情符号输出
+
+# 测试缓存和优化
+pytest-cache>=1.0           # 测试缓存
+pytest-incremental>=0.5.0   # 增量测试
+
+# 特殊用途
+pytest-randomly>=3.12.0     # 随机测试顺序
+pytest-repeat>=0.9.1        # 重复测试
+pytest-stress>=1.0.1        # 压力测试
+
+# 终端颜色
+termcolor>=2.2.0            # 终端颜色
+
+# IDE集成
+pytest-pycharm>=0.7.0       # PyCharm集成
+pytest-vscode>=0.1.0        # VSCode集成
+
+# 测试监控和分析
+pytest-monitor>=1.6.5       # 测试监控
+
+# 测试自动化
+pytest-automation>=1.0.0    # 测试自动化
+pytest-runner>=6.0.0        # 测试运行器
+
+# 测试报告导出
+pytest-excel>=1.0.0         # Excel报告
+pytest-csv>=3.0.0           # CSV报告
+
+# 数据验证扩展
+cerberus>=1.3.4             # 数据验证
+voluptuous>=0.13.1          # 数据验证
+schema>=0.7.5               # 数据模式验证
+
+# 时间控制
+pytest-time>=0.1.0          # 时间控制
+
+# 资源管理
+pytest-resource>=1.0.0      # 资源管理
+pytest-tempdir>=2019.10.12  # 临时目录
+
+# 日志增强
+loguru>=0.6.0               # 日志库
+structlog>=23.1.0           # 结构化日志
+
+# 断言增强
+expect>=0.9.0               # 期望断言
+should-be>=0.1.2            # 应该断言
+
+# 模拟增强
+pretend>=1.0.9              # 轻量级Mock
+doubles>=1.5.3              # 测试替身
+
+# 参数化增强
+pytest-parametrize-plus>=1.0.0  # 参数化增强
+
+# 并发安全
+pytest-threadleak>=0.5.0    # 线程泄漏检测
+pytest-deadlock>=0.1.0      # 死锁检测
+
+# 内存管理
+pytest-memray>=1.0.0        # 内存分析
+pytest-leaks>=0.3.2         # 内存泄漏检测
+
+# 网络录制
+betamax>=0.8.1              # HTTP交互录制
+
+# 文档生成
+sphinx>=6.1.0               # 文档生成
+sphinx-rtd-theme>=1.2.0     # 文档主题
+
+# 异步支持扩展
+asyncpg>=0.27.0             # 异步PostgreSQL
+
+# 云服务Mock
+moto>=4.1.0                 # AWS服务Mock
+pytest-localstack>=0.1.0    # LocalStack集成
+
+# 监控集成
+grafana-api>=1.0.3          # Grafana集成
+
+# 代码分析扩展
+xenon>=0.9.0                # 代码复杂度监控
+
+# 文档生成扩展
+mkdocs>=1.4.0               # 文档生成
+mkdocs-material>=9.1.0      # 文档主题
+
+# 类型检查扩展
+pyright>=1.1.0              # 类型检查器
+
+# 代码清理
+autoflake>=2.0.0            # 未使用导入清理
+
+# 环境隔离
+conda>=23.1.0               # Conda环境
+
+# CI/CD集成扩展
+github-actions>=0.1.0       # GitHub Actions
+jenkins-api>=1.8.0          # Jenkins集成
+
+# 质量门禁
+sonarqube-api>=1.3.0        # SonarQube集成
+codeclimate>=1.0.0          # CodeClimate集成
+
+# 通知集成
+slack-sdk>=3.20.0           # Slack通知
+teams-webhook>=1.0.0        # Teams通知
+
+# 测试结果存储
+elasticsearch>=8.6.0        # 测试结果存储
+kibana>=8.6.0               # 测试结果可视化

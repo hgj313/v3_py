@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试文件上传</title>
+    <script>
+        async function testUpload() {
+            const formData = new FormData();
+            
+            // 创建一个测试CSV文件内容
+            const csvContent = '构件编号,长度,宽度,厚度,数量,规格,截面,材料类型\n钢梁001,6000,200,12,5,Q235B,100,碳钢\n钢柱002,8000,300,15,3,Q345B,150,合金钢';
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const file = new File([blob], 'test.csv', { type: 'text/csv' });
+            
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('http://localhost:5099/api/upload-design-steels', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                console.log('Upload result:', result);
+                
+                if (result.success) {
+                    // 模拟前端的字段转换逻辑
+                    const convertedSteels = (result.data?.created_steels || []).map((steel) => ({
+                        id: steel.id?.toString() || Math.random().toString(36).substr(2, 9),
+                        length: steel.length || 0,
+                        quantity: steel.quantity || 1,
+                        crossSection: steel.cross_section || 0,
+                        componentNumber: steel.name || '',
+                        specification: steel.specification || '',
+                        partNumber: steel.task_id || ''
+                    }));
+                    
+                    console.log('Converted steels:', convertedSteels);
+                    console.log('Steel count:', convertedSteels.length);
+                    
+                    document.getElementById('result').innerHTML = `
+                        <h3>上传成功！</h3>
+                        <p>钢材数量: ${convertedSteels.length}</p>
+                        <pre>${JSON.stringify(convertedSteels, null, 2)}</pre>
+                    `;
+                } else {
+                    document.getElementById('result').innerHTML = `<p>上传失败: ${result.message}</p>`;
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                document.getElementById('result').innerHTML = `<p>上传错误: ${error.message}</p>`;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>测试文件上传功能</h1>
+    <button onclick="testUpload()">测试上传</button>
+    <div id="result"></div>
+</body>
+</html>

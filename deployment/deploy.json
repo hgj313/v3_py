@@ -1,0 +1,177 @@
+{
+  "app_name": "钢材采购优化系统",
+  "version": "3.0.0",
+  "python_version": "3.11",
+  "description": "基于Flask的钢材采购优化系统，提供智能优化算法和数据分析功能",
+  "author": "Steel Optimization Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/steel-optimizer.git"
+  },
+  "platforms": {
+    "netlify": {
+      "enabled": true,
+      "site_id": null,
+      "build_command": "pip install -r requirements.txt",
+      "functions_dir": "netlify/functions",
+      "publish_dir": ".",
+      "environment_variables": {
+        "FLASK_ENV": "production",
+        "FLASK_DEBUG": "false",
+        "PYTHON_VERSION": "3.11"
+      }
+    },
+    "heroku": {
+      "enabled": false,
+      "app_name": null,
+      "region": "us",
+      "stack": "heroku-22",
+      "buildpacks": [
+        "heroku/python"
+      ],
+      "addons": [
+        "heroku-postgresql:mini",
+        "heroku-redis:mini"
+      ],
+      "environment_variables": {
+        "FLASK_ENV": "production",
+        "FLASK_DEBUG": "false",
+        "WEB_CONCURRENCY": "4"
+      }
+    },
+    "docker": {
+      "enabled": true,
+      "image_name": "steel-optimizer",
+      "tag": "latest",
+      "registry": "docker.io",
+      "ports": {
+        "web": 5000,
+        "flower": 5555
+      },
+      "volumes": [
+        "./logs:/app/logs",
+        "../data/uploads:/app/uploads"
+      ]
+    },
+    "railway": {
+      "enabled": false,
+      "project_id": null,
+      "service_name": "steel-optimizer",
+      "environment_variables": {
+        "FLASK_ENV": "production",
+        "FLASK_DEBUG": "false"
+      }
+    },
+    "vercel": {
+      "enabled": false,
+      "project_name": "steel-optimizer",
+      "runtime": "python3.11",
+      "environment_variables": {
+        "FLASK_ENV": "production",
+        "FLASK_DEBUG": "false"
+      }
+    }
+  },
+  "database": {
+    "production": {
+      "type": "postgresql",
+      "host": "localhost",
+      "port": 5432,
+      "name": "steel_optimizer_prod",
+      "ssl_required": true
+    },
+    "staging": {
+      "type": "postgresql",
+      "host": "localhost",
+      "port": 5432,
+      "name": "steel_optimizer_staging",
+      "ssl_required": false
+    },
+    "development": {
+      "type": "sqlite",
+      "path": "steel_optimizer_dev.db"
+    }
+  },
+  "cache": {
+    "production": {
+      "type": "redis",
+      "host": "localhost",
+      "port": 6379,
+      "db": 0,
+      "ssl_required": true
+    },
+    "staging": {
+      "type": "redis",
+      "host": "localhost",
+      "port": 6379,
+      "db": 1,
+      "ssl_required": false
+    },
+    "development": {
+      "type": "simple"
+    }
+  },
+  "monitoring": {
+    "sentry": {
+      "enabled": false,
+      "dsn": null,
+      "environment": "production"
+    },
+    "new_relic": {
+      "enabled": false,
+      "license_key": null,
+      "app_name": "Steel Optimizer"
+    },
+    "datadog": {
+      "enabled": false,
+      "api_key": null,
+      "service_name": "steel-optimizer"
+    }
+  },
+  "security": {
+    "cors_origins": [
+      "https://*.netlify.app",
+      "https://*.herokuapp.com",
+      "http://localhost:3000",
+      "http://localhost:8080"
+    ],
+    "rate_limiting": {
+      "enabled": true,
+      "requests_per_minute": 100,
+      "requests_per_hour": 1000
+    },
+    "ssl": {
+      "required": true,
+      "redirect_http": true
+    }
+  },
+  "features": {
+    "optimization_engine": true,
+    "batch_processing": true,
+    "real_time_monitoring": true,
+    "export_functionality": true,
+    "user_authentication": false,
+    "multi_tenant": false
+  },
+  "limits": {
+    "max_design_steels": 1000,
+    "max_module_steels": 100,
+    "max_file_size_mb": 16,
+    "optimization_timeout_seconds": 300,
+    "concurrent_optimizations": 5
+  },
+  "deployment": {
+    "pre_deploy_commands": [
+      "python -m pytest ../tests/ -v",
+      "python -m flake8 ../backend/app/",
+      "python -m black --check ../backend/app/"
+    ],
+    "post_deploy_commands": [
+      "python -m flask db upgrade",
+      "python ../scripts/warm_cache.py"
+    ],
+    "health_check_url": "/api/health",
+    "health_check_timeout": 30
+  }
+}

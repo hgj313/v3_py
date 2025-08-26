@@ -1,0 +1,48 @@
+# Flask应用生产环境依赖包
+
+# 核心框架
+Flask>=2.3.0
+Flask-SQLAlchemy>=3.0.0
+Flask-Migrate>=4.0.0
+Flask-Marshmallow>=0.15.0
+Flask-CORS>=4.0.0
+Flask-RESTful>=0.3.10
+
+# 数据库
+psycopg2-binary>=2.9.0
+SQLAlchemy>=2.0.0
+
+# 异步任务
+celery>=5.3.0
+redis>=4.5.0
+
+# 数据处理
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# 文件处理
+openpyxl>=3.1.0
+xlsxwriter>=3.1.0
+Pillow>=10.0.0
+
+# 数据验证
+marshmallow>=3.19.0
+werkzeug>=2.3.0
+
+# 工具库
+requests>=2.31.0
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# 监控和日志
+psutil>=5.9.0
+
+# 安全
+cryptography>=41.0.0
+
+# 生产环境服务器
+gunicorn>=21.0.0
+
+# 环境变量管理
+python-dotenv>=1.0.0

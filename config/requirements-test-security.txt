@@ -1,0 +1,209 @@
+# 安全测试专用依赖包
+# 安装命令: pip install -r requirements-test-security.txt
+
+# 静态安全分析
+bandit[toml]>=1.7.0         # 安全扫描
+semgrep>=1.15.0             # 静态分析
+safety>=2.3.0               # 依赖安全检查
+pip-audit>=2.5.0            # 依赖安全审计
+
+# 代码质量和安全
+flake8-bandit>=4.1.0        # Flake8 Bandit插件
+flake8-security>=1.0.0      # 安全检查插件
+
+# 密码学测试
+cryptography>=40.0.0        # 密码学库
+pycryptodome>=3.17.0        # 密码学工具
+passlib>=1.7.0              # 密码哈希
+bcrypt>=4.0.0               # 密码加密
+
+# 认证和授权测试
+PyJWT>=2.6.0                # JWT令牌
+oauthlib>=3.2.0             # OAuth库
+requests-oauthlib>=1.3.0    # OAuth请求
+
+# 网络安全测试
+requests>=2.28.0            # HTTP请求
+urllib3>=1.26.0             # URL库
+certifi>=2022.12.0          # 证书验证
+
+# SQL注入测试
+sqlparse>=0.4.0             # SQL解析
+sqlalchemy>=2.0.0           # ORM安全
+
+# XSS和CSRF测试
+bleach>=6.0.0               # HTML清理
+markupsafe>=2.1.0           # 标记安全
+
+# 输入验证测试
+validators>=0.20.0          # 输入验证
+cerberus>=1.3.4             # 数据验证
+marshmallow>=3.19.0         # 序列化验证
+
+# 文件上传安全测试
+filetype>=1.2.0             # 文件类型检测
+python-magic>=0.4.0         # 文件类型识别
+
+# 会话安全测试
+flask-session>=0.5.0        # Flask会话
+itsdangerous>=2.1.0         # 安全签名
+
+# HTTPS和TLS测试
+ssl>=1.0.0                  # SSL支持
+tls>=1.0.0                  # TLS支持
+
+# 漏洞扫描
+nmap>=1.0.0                 # 网络扫描
+zap>=1.0.0                  # OWASP ZAP
+
+# 渗透测试
+metasploit>=1.0.0           # 渗透测试框架
+sqlmap>=1.0.0               # SQL注入测试
+
+# 模糊测试
+boofuzz>=0.4.0              # 模糊测试
+peach>=1.0.0                # 模糊测试框架
+
+# 恶意软件检测
+yara-python>=4.2.0          # YARA规则
+clamav>=1.0.0               # 反病毒
+
+# 网络流量分析
+scapy>=2.5.0                # 网络包分析
+wireshark>=1.0.0            # 网络分析
+
+# 日志安全分析
+logstash>=1.0.0             # 日志处理
+elk-stack>=8.6.0            # ELK日志栈
+
+# 入侵检测
+suricata>=1.0.0             # 入侵检测
+snort>=1.0.0                # 网络入侵检测
+
+# 蜜罐测试
+honeypot>=1.0.0             # 蜜罐系统
+cowrie>=1.0.0               # SSH蜜罐
+
+# 威胁建模
+threat-model>=1.0.0         # 威胁建模
+stride>=1.0.0               # STRIDE威胁模型
+
+# 安全基准测试
+cis-benchmark>=1.0.0        # CIS基准
+nist-framework>=1.0.0       # NIST框架
+
+# 合规性测试
+gdpr-compliance>=1.0.0      # GDPR合规
+hipaa-compliance>=1.0.0     # HIPAA合规
+sox-compliance>=1.0.0       # SOX合规
+
+# 隐私保护测试
+differential-privacy>=1.0.0 # 差分隐私
+k-anonymity>=1.0.0          # k-匿名
+
+# 数据脱敏测试
+data-masking>=1.0.0         # 数据脱敏
+pseudonymization>=1.0.0     # 假名化
+
+# 访问控制测试
+rbac>=1.0.0                 # 基于角色的访问控制
+abac>=1.0.0                 # 基于属性的访问控制
+
+# 审计日志测试
+audit-log>=1.0.0            # 审计日志
+log-integrity>=1.0.0        # 日志完整性
+
+# 数字签名测试
+digital-signature>=1.0.0    # 数字签名
+pki>=1.0.0                  # 公钥基础设施
+
+# 时间戳测试
+timestamp>=1.0.0            # 时间戳
+rfc3161>=1.0.0              # RFC3161时间戳
+
+# 不可否认性测试
+non-repudiation>=1.0.0      # 不可否认性
+evidence>=1.0.0             # 证据保全
+
+# 安全通信测试
+tls-test>=1.0.0             # TLS测试
+ssl-test>=1.0.0             # SSL测试
+
+# API安全测试
+api-security>=1.0.0         # API安全
+owasp-api>=1.0.0            # OWASP API安全
+
+# 容器安全测试
+container-security>=1.0.0   # 容器安全
+docker-security>=1.0.0      # Docker安全
+kubernetes-security>=1.0.0  # Kubernetes安全
+
+# 云安全测试
+cloud-security>=1.0.0       # 云安全
+aws-security>=1.0.0         # AWS安全
+azure-security>=1.0.0       # Azure安全
+gcp-security>=1.0.0         # GCP安全
+
+# DevSecOps工具
+devsecops>=1.0.0            # DevSecOps
+security-pipeline>=1.0.0    # 安全流水线
+
+# 安全测试框架
+security-test>=1.0.0        # 安全测试框架
+penetration-test>=1.0.0     # 渗透测试
+
+# 漏洞管理
+vulnerability-scan>=1.0.0   # 漏洞扫描
+vuln-management>=1.0.0      # 漏洞管理
+
+# 安全监控
+security-monitor>=1.0.0     # 安全监控
+siem>=1.0.0                 # 安全信息事件管理
+
+# 事件响应
+incident-response>=1.0.0    # 事件响应
+forensics>=1.0.0            # 数字取证
+
+# 威胁情报
+threat-intel>=1.0.0         # 威胁情报
+ioc>=1.0.0                  # 威胁指标
+
+# 安全自动化
+security-automation>=1.0.0  # 安全自动化
+soar>=1.0.0                 # 安全编排
+
+# 红队测试
+red-team>=1.0.0             # 红队测试
+attack-simulation>=1.0.0    # 攻击模拟
+
+# 蓝队防御
+blue-team>=1.0.0            # 蓝队防御
+defense>=1.0.0              # 防御测试
+
+# 紫队协作
+purple-team>=1.0.0          # 紫队协作
+collaboration>=1.0.0        # 协作测试
+
+# 安全培训
+security-training>=1.0.0    # 安全培训
+awareness>=1.0.0            # 安全意识
+
+# 安全文档
+security-doc>=1.0.0         # 安全文档
+policy>=1.0.0               # 安全策略
+
+# 风险评估
+risk-assessment>=1.0.0      # 风险评估
+risk-management>=1.0.0      # 风险管理
+
+# 业务连续性
+business-continuity>=1.0.0  # 业务连续性
+disaster-recovery>=1.0.0    # 灾难恢复
+
+# 供应链安全
+supply-chain>=1.0.0         # 供应链安全
+sbom>=1.0.0                 # 软件物料清单
+
+# 第三方风险
+third-party-risk>=1.0.0     # 第三方风险
+vendor-management>=1.0.0    # 供应商管理

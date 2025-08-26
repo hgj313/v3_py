@@ -1,0 +1,164 @@
+# 性能测试专用依赖包
+# 安装命令: pip install -r requirements-test-performance.txt
+
+# 负载测试框架
+locust>=2.14.0               # 负载测试
+artillery>=1.0.0             # 负载测试工具
+
+# 性能分析工具
+memory-profiler>=0.60.0      # 内存分析
+psutil>=5.9.0                # 系统资源监控
+py-spy>=0.3.14               # Python性能分析
+line-profiler>=4.0.0         # 行级性能分析
+cProfile>=1.0.0              # 性能分析
+
+# 基准测试
+pytest-benchmark>=4.0.0     # 基准测试
+pytest-profiling>=1.7.0     # 性能分析
+pyperf>=2.6.0                # 性能基准测试
+
+# 内存监控
+tracemalloc>=1.0.0           # 内存跟踪
+objgraph>=3.5.0              # 对象图分析
+guppy3>=3.1.0                # 堆分析
+
+# 并发性能测试
+concurrent.futures>=3.1.0    # 并发执行
+multiprocessing>=1.0.0       # 多进程
+threading>=1.0.0             # 多线程
+asyncio>=3.4.0               # 异步IO
+
+# 网络性能测试
+requests>=2.28.0             # HTTP请求
+aiohttp>=3.8.0               # 异步HTTP
+httpx>=0.24.0                # 现代HTTP客户端
+
+# 数据库性能测试
+sqlalchemy>=2.0.0            # ORM性能
+psycopg2-binary>=2.9.0       # PostgreSQL性能
+redis>=4.5.0                 # Redis性能
+
+# 缓存性能测试
+memcached>=1.6.0             # Memcached性能
+pylibmc>=1.6.0               # Memcached客户端
+
+# 文件IO性能测试
+aiofiles>=23.1.0             # 异步文件IO
+
+# 序列化性能测试
+orjson>=3.8.0                # 快速JSON
+ujson>=5.7.0                 # 超快JSON
+msgpack>=1.0.0               # MessagePack
+
+# 压缩性能测试
+lz4>=4.3.0                   # LZ4压缩
+zstandard>=0.20.0            # Zstandard压缩
+
+# 图像处理性能测试
+Pillow>=9.4.0                # 图像处理
+opencv-python>=4.7.0         # 计算机视觉
+
+# 数值计算性能测试
+numpy>=1.24.0                # 数值计算
+scipy>=1.10.0                # 科学计算
+pandas>=1.5.0                # 数据分析
+
+# 机器学习性能测试
+scikit-learn>=1.2.0          # 机器学习
+
+# 监控和指标
+prometheus-client>=0.16.0    # Prometheus指标
+grafana-api>=1.0.3           # Grafana集成
+
+# 系统监控
+psutil>=5.9.0                # 系统信息
+GPUtil>=1.4.0                # GPU监控
+
+# 网络监控
+netifaces>=0.11.0            # 网络接口
+scapy>=2.5.0                 # 网络包分析
+
+# 时间测量
+time>=1.0.0                  # 时间测量
+timeit>=1.0.0                # 时间测试
+
+# 统计分析
+scipy.stats>=1.10.0          # 统计分析
+numpy.random>=1.24.0         # 随机数生成
+
+# 可视化
+matplotlib>=3.7.0            # 图表绘制
+seaborn>=0.12.0              # 统计可视化
+plotly>=5.14.0               # 交互式图表
+
+# 报告生成
+jinja2>=3.1.0                # 模板引擎
+weasyprint>=58.0             # PDF生成
+
+# 配置管理
+pyyaml>=6.0                  # YAML配置
+toml>=0.10.0                 # TOML配置
+
+# 日志性能
+loguru>=0.6.0                # 高性能日志
+
+# 数据生成
+faker>=18.0.0                # 测试数据生成
+factory-boy>=3.2.0           # 数据工厂
+
+# 压力测试
+stress-ng>=0.1.0             # 系统压力测试
+
+# 容器性能测试
+docker>=6.0.0                # Docker性能
+kubernetes>=25.3.0           # Kubernetes性能
+
+# 微服务性能测试
+grpcio>=1.53.0               # gRPC性能
+protobuf>=4.22.0             # Protocol Buffers
+
+# 消息队列性能测试
+celery>=5.2.0                # Celery性能
+rabbitmq>=3.11.0             # RabbitMQ性能
+
+# 搜索引擎性能测试
+elasticsearch>=8.6.0         # Elasticsearch性能
+
+# 时序数据库性能测试
+influxdb>=2.6.0              # InfluxDB性能
+
+# 分布式计算性能测试
+dask>=2023.3.0               # 分布式计算
+
+# 并行处理
+joblib>=1.2.0                # 并行处理
+
+# 异步任务性能测试
+aioredis>=2.0.0              # 异步Redis
+aiopg>=1.4.0                 # 异步PostgreSQL
+
+# Web框架性能测试
+flask>=2.2.0                 # Flask性能
+fastapi>=0.95.0              # FastAPI性能
+
+# WSGI/ASGI服务器性能测试
+gunicorn>=20.1.0             # Gunicorn性能
+uvicorn>=0.21.0              # Uvicorn性能
+
+# 代码优化工具
+numba>=0.56.0                # JIT编译
+cython>=0.29.0               # C扩展
+
+# 内存优化
+pympler>=0.9                 # 内存分析
+memory-profiler>=0.60.0      # 内存监控
+
+# CPU优化
+cpuinfo>=9.0.0               # CPU信息
+
+# 磁盘IO优化
+iostat>=1.0.0                # 磁盘IO统计
+
+# 网络优化
+bandwidth>=1.0.0             # 带宽测试
+latency>=1.0.0               # 延迟测试
